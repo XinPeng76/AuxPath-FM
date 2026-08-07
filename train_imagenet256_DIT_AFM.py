@@ -149,7 +149,7 @@ def FlowMatching_loss(model, x, y,  device='cuda', eta_type='Guassian'):
     if eta_type == 'Guassian':
         xT = torch.randn_like(x)
     elif eta_type == 'Uniform':
-        xT =  torch.randint(0,2,x.shape)*2 -1
+        xT =  torch.randn_like(x)*2 -1
         xT = xT.to(device)
     elif eta_type == 'Random':
         xT =  torch.randint(0,2,x.shape)*2 -1
